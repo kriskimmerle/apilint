@@ -1,0 +1,137 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Insecure API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {"url": "http://api.example.com"},
+    {
+      "url": "https://{host}.example.com",
+      "variables": {
+        "host": {
+          "default": "api"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/users": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "User list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/User"}
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "parameters": [
+          {"name": "id", "in": "path", "required": true}
+        ],
+        "responses": {
+          "200": {
+            "description": "User detail"
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "parameters": [
+          {"name": "password", "in": "query", "required": true},
+          {"name": "api_key", "in": "query", "required": true}
+        ],
+        "responses": {
+          "200": {"description": "Login success"}
+        }
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "responses": {
+          "200": {"description": "Admin user list"}
+        }
+      },
+      "delete": {
+        "responses": {
+          "204": {"description": "Deleted"}
+        }
+      }
+    },
+    "/files/{filename}": {
+      "get": {
+        "parameters": [
+          {"name": "filename", "in": "path", "required": true, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "200": {"description": "File content"}
+        }
+      }
+    },
+    "/upload": {
+      "post": {
+        "summary": "Upload a file",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "document": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Uploaded"}
+        }
+      }
+    },
+    "/deprecated/old-endpoint": {
+      "get": {
+        "deprecated": true,
+        "responses": {
+          "200": {"description": "Old data"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "name": {"type": "string"}
+        }
+      }
+    },
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}
